@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Propagación del Error - Problemas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f8f9fa;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .problema {
+            background: #ffffff;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            width: 90%;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 15px 0;
+            width: 100%;
+        }
+        table, th, td {
+            border: 1px solid #2c3e50;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+        .resultado {
+            background: #ecf0f1;
+            padding: 10px;
+            margin-top: 15px;
+            border-left: 5px solid #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Propagación del Error</h1>
+    <h2>deafio numero 3</h2> 
+    <h2> Arnold Fabian Morales Gonzales</h2> 
+    <!-- Problema 1 -->
+    <div class="problema">
+        <h2>Problema 1: Decaimiento radiactivo del Carbono-14</h2>
+        <p>El modelo de decaimiento es:</p>
+        <p><b>f(t) = f(0) e<sup>kt</sup></b>, donde <b>k = ln(0.5)/5730</b></p>
+        <p>Se sabe que <b>f(t) = 0.7745 f(0)</b>. Se desea hallar la edad estimada del vestigio aplicando propagación del error.</p>
+
+        <table>
+            <tr><th>Paso</th><th>Cálculo</th><th>Resultado</th></tr>
+            <tr><td>1. Definir relación</td><td>t = ln(0.7745)/k</td><td>≈ 2050 años</td></tr>
+            <tr><td>2. Derivada</td><td>dt/dy = 1 / (k·y)</td><td>≈ -10,746</td></tr>
+            <tr><td>3. Error en y</td><td>Δy = 0.001</td><td>—</td></tr>
+            <tr><td>4. Propagación</td><td>Δt = |dt/dy|·Δy</td><td>≈ 10.75 años</td></tr>
+        </table>
+
+        <div class="resultado">
+            Edad estimada: <b>2050 ± 11 años</b>
+        </div>
+    </div>
+
+    <!-- Problema 2 -->
+    <div class="problema">
+        <h2>Problema 2: Ley de enfriamiento de Newton</h2>
+        <p>Modelo:</p>
+        <p><b>T(t) = Ts + (T0 − Ts) e<sup>−kt</sup></b></p>
+        <p>Datos: Ts=69°F, T0=98.6°F, T=79.5°F (a las 21:18), T=78°F (una hora después).</p>
+
+        <table>
+            <tr><th>Paso</th><th>Cálculo</th><th>Resultado</th></tr>
+            <tr><td>1. Calcular k</td><td>k ≈ 0.0729 h⁻¹</td><td>—</td></tr>
+            <tr><td>2. Tiempo desde la muerte</td><td>t = -ln((T−Ts)/(T0−Ts))/k</td><td>≈ 14.2 h</td></tr>
+            <tr><td>3. Derivada</td><td>dt/dT = -1 / (k (T − Ts))</td><td>≈ -1.305</td></tr>
+            <tr><td>4. Propagación</td><td>Δt = |dt/dT|·ΔT, con ΔT=0.2°F</td><td>≈ 0.26 h (16 min)</td></tr>
+        </table>
+
+        <div class="resultado">
+            Tiempo desde la muerte: <b>14.2 ± 0.3 horas</b><br>
+            Hora estimada del fallecimiento: <b>~7:00 AM ± 15 min</b>
+        </div>
+    </div>
+
+</body>
+</html>
